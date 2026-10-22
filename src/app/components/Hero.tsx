@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowRight, Download, Github, Linkedin, Mail, Sparkles } from "lucide-react";
+import { ArrowRight, Download, Github, Linkedin, Mail } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -10,7 +10,7 @@ export default function Hero() {
   const y1 = useTransform(scrollY, [0, 500], [0, 200]);
 
   return (
-    <section id="home" className="min-h-screen flex items-center py-32 lg:py-0 overflow-hidden relative bg-[#030008]">
+    <section id="home" className="min-h-screen flex items-center pt-36 pb-16 lg:pt-0 lg:pb-0 overflow-hidden relative bg-[#030008]">
       {/* Dynamic Background Elements */}
       <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-purple-600/10 rounded-full blur-[120px] pointer-events-none animate-pulse" />
       <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-blue-600/10 rounded-full blur-[120px] pointer-events-none animate-pulse" style={{ animationDelay: '2s' }} />
@@ -23,22 +23,12 @@ export default function Hero() {
           className="space-y-8 lg:space-y-10 lg:pl-4"
         >
           <div className="space-y-6">
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border-white/10 text-purple-400 text-sm font-medium"
-            >
-              <Sparkles size={14} className="animate-pulse" />
-              <span>Disponível para novos projetos</span>
-            </motion.div>
-            
             <div className="space-y-2">
               <motion.h1 
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3, duration: 0.8, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] }}
-                className="text-5xl md:text-8xl font-bold text-white tracking-tight leading-[1.1]"
+                transition={{ delay: 0.2, duration: 0.8, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] }}
+                className="text-4xl md:text-6xl font-bold text-white tracking-tight leading-[1.1]"
               >
                 Edmilson <br />
                 <span className="text-gradient">Oliveira</span>
@@ -46,7 +36,7 @@ export default function Hero() {
               <motion.h3 
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4, duration: 0.8, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] }}
+                transition={{ delay: 0.3, duration: 0.8, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] }}
                 className="text-2xl md:text-4xl text-gray-300 font-light tracking-wide italic"
               >
                 Full Stack <span className="text-white/20">|</span> Software Engineer
@@ -60,7 +50,8 @@ export default function Hero() {
             transition={{ delay: 0.5, duration: 0.8, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] }}
             className="text-gray-300 text-base md:text-xl max-w-xl leading-relaxed font-light"
           >
-            Arquiteto soluções digitais de alto impacto, unindo performance técnica à experiências visuais memoráveis e escaláveis.
+            Desenvolvedor Full Stack apaixonado por criar interfaces modernas e soluções web funcionais. Estou em constante aprendizado, construindo projetos reais que unem bom código à experiências que fazem sentido para quem usa.
+
           </motion.p>
 
           <motion.div 

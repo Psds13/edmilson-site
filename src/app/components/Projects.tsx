@@ -18,14 +18,14 @@ const projectsData = [
       { text: "Mobile First Design", icon: Smartphone },
       { text: "Segurança de Dados", icon: ShieldCheck }
     ],
-    live: "https://pi-borasio.vercel.app/"
+    live: "https://borasio.vercel.app/"
   },
   {
     id: 2,
     title: "MeuCarrinho",
     description: "Ecossistema completo para gestão de supermercados, com PDV web, controle de estoque inteligente e relatórios analíticos em tempo real.",
     image: "/projects/logo.png",
-    techs: ["HTML", "CSS", "JavaScript", "EJS"],
+    techs: ["HTML", "CSS", "JavaScript", "Express JS"],
     highlights: [
       { text: "Gestão de Inventário", icon: Database },
       { text: "Relatórios Dinâmicos", icon: Monitor },
@@ -50,31 +50,73 @@ const projectsData = [
   },
   {
     id: 4,
-    title: "GEDS Inovação",
-    description: "Hub de soluções tecnológicas sob medida para empresas e empreendedores, acelerando a transformação digital com foco em ROI.",
-    image: "/projects/GEDS Inovação.jpg",
-    techs: ["Next.js", "TypeScript", "Tailwind CSS", "Node.js"],
+    title: "Noretch Inovação",
+    description: "Hub de soluções tecnológicas sob medida para empresas e empreendedores, acelerando a transformação digital com foco em ROI e performance.",
+    image: "/projects/Nortech Inovacao.jpg",
+    techs: ["Next.js", "Spring Boot", "Tailwind CSS", "TypeScript"],
     highlights: [
       { text: "Transformação Digital", icon: Briefcase },
       { text: "Performance Extrema", icon: Sparkles },
       { text: "SEO & UX Premium", icon: Monitor },
       { text: "Cloud Native", icon: Layers }
     ],
-    live: "https://geds-tech.vercel.app/"
+    live: "https://nortechsites.vercel.app/"
   },
   {
     id: 5,
-    title: "smartUPA",
-    description: "Sistema inteligente de triagem e gestão para UPAs de São Luís, otimizando o fluxo de pacientes e a eficiência operacional da saúde pública.",
-    image: "/projects/smartUPA.png",
-    techs: ["HTML", "CSS", "JavaScript"],
+    title: "Fluxo Saúde",
+    description: "Sistema de gestão e triagem para unidades de saúde pública — UPAs e UBSs — de São Luís. Organiza o fluxo de atendimento, registro de pacientes e encaminhamentos, tornando o cuidado mais ágil e humano.",
+    image: "/projects/fluxo-saude.png",
+    techs: ["React", "Node.js", "PostgreSQL", "Express JS"],
     highlights: [
-      { text: "Sistemas de Saúde", icon: Briefcase },
+      { text: "Triagem Inteligente", icon: Smartphone },
+      { text: "Gestão de UPA & UBS", icon: Briefcase },
       { text: "Impacto Social", icon: Sparkles },
-      { text: "Gestão Hospitalar", icon: ShieldCheck },
-      { text: "Triagem Inteligente", icon: Smartphone }
+      { text: "Fluxo de Pacientes", icon: ShieldCheck }
     ],
-    live: "https://sistema-upa-mauve.vercel.app/"
+    live: "https://fluxo-saude-pi.vercel.app/entrada"
+  },
+  {
+    id: 6,
+    title: "Ensine São Luís",
+    description: "Plataforma educacional que conecta estudantes e professores de São Luís a oportunidades reais: aulas, bolsas de estudo, cursos e recursos de apoio ao aprendizado — tudo em um só lugar.",
+    image: "/projects/ensine-slz.png",
+    techs: ["Next.js", "React", "Tailwind CSS", "Node.js"],
+    highlights: [
+      { text: "Bolsas & Cursos", icon: Briefcase },
+      { text: "Apoio ao Estudante", icon: Sparkles },
+      { text: "Conexão Educacional", icon: Monitor },
+      { text: "Recursos para Professores", icon: Layers }
+    ],
+    live: "https://ensine-slz.vercel.app/"
+  },
+  {
+    id: 7,
+    title: "DevPulse AI",
+    description: "Ferramenta de análise de código que se integra ao seu GitHub para encontrar bugs complexos, débitos técnicos e sugerir refatorações usando agentes de IA avançados — antes que cheguem à produção.",
+    image: "/projects/devpulse.png",
+    techs: ["TypeScript", "Next.js", "OpenAI", "GitHub API"],
+    highlights: [
+      { text: "Agentes de IA", icon: Sparkles },
+      { text: "Detecção de Bugs", icon: ShieldCheck },
+      { text: "Análise de Código", icon: Monitor },
+      { text: "Débito Técnico", icon: Layers }
+    ],
+    live: "https://devpulse-ai-ts9p.onrender.com/"
+  },
+  {
+    id: 8,
+    title: "Maranhão Guia Essencial",
+    description: "Guia digital interativo sobre o Maranhão, reunindo pontos turísticos, cultura, gastronomia e rotas essenciais para quem quer explorar o estado de forma completa e autêntica.",
+    image: "/projects/maranhao-guia.png",
+    techs: ["React", "TypeScript", "Tailwind CSS", "Lovable"],
+    highlights: [
+      { text: "Turismo Cultural", icon: Sparkles },
+      { text: "Rotas Interativas", icon: Monitor },
+      { text: "Guia Completo", icon: Briefcase },
+      { text: "UI Imersiva", icon: Layers }
+    ],
+    live: "https://maranhao-magic-route.lovable.app/"
   }
 ];
 
