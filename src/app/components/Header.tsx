@@ -1,48 +1,125 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useEffect } from "react";
 import Image from "next/image";
+import { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
+
+const navLinks = [
+  { label: "Início", href: "#home" },
+  { label: "Sobre", href: "#sobre" },
+  { label: "Tecnologias", href: "#habilidades" },
+  { label: "Projetos", href: "#projetos" },
+  { label: "Formação", href: "#formacao" },
+];
 
 const Header = () => {
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+      setScrolled(window.scrollY > 36);
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+      }
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, []);
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'glass rounded-none border-x-0 border-t-0 bg-space-black/80 py-2' : 'bg-transparent py-4'}`}>
-      <div className="container mx-auto flex justify-between items-center px-6">
-        <Link href="#home" className="flex items-center gap-3">
-          <div className="relative w-10 h-10 rounded-full border border-purple-500/50 overflow-hidden">
-             <Image src="/landing-page.jpg" alt="Logo" fill className="object-cover" />
-          </div>
-          <span className="font-bold text-xl tracking-tight hidden sm:inline-block text-white">
-            Edmilson<span className="text-purple-500">.dev</span>
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? "border-b border-white/10 bg-[#030008]/85 backdrop-blur-xl py-3"
+          : "bg-transparent py-5"
+      }`}
+    >
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-6">
+        <Link
+          href="#home"
+          className="group flex items-center gap-3"
+          aria-label="Edmilson Oliveira — Ir para o início"
+        >
+          <span className="relative h-10 w-10 overflow-hidden rounded-xl border border-purple-500/40 bg-[#070212] transition-colors group-hover:border-purple-400/70">
+            <Image
+              src="/dev-logo.png"
+              alt=""
+              fill
+              sizes="40px"
+              className="object-cover"
+              priority
+            />
+          </span>
+          <span className="text-lg font-semibold tracking-tight text-white">
+            Edmilson<span className="text-purple-400">.dev</span>
           </span>
         </Link>
 
-        <nav className="hidden md:block">
-          <ul className="flex space-x-8">
-            <li><Link href="#home" className="text-sm font-medium text-gray-300 hover:text-white transition-colors">Início</Link></li>
-            <li><Link href="#sobre" className="text-sm font-medium text-gray-300 hover:text-white transition-colors">Sobre</Link></li>
-            <li><Link href="#habilidades" className="text-sm font-medium text-gray-300 hover:text-white transition-colors">Tecnologias</Link></li>
-            <li><Link href="#projetos" className="text-sm font-medium text-gray-300 hover:text-white transition-colors">Projetos</Link></li>
-            <li><Link href="#formacao" className="text-sm font-medium text-gray-300 hover:text-white transition-colors">Formação</Link></li>
+        <nav aria-label="Navegação principal" className="hidden md:block">
+          <ul className="flex items-center gap-8">
+            {navLinks.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="text-sm font-medium text-gray-300 transition-colors hover:text-white"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
 
-        <Link href="#contatos" className="hidden md:flex text-sm font-medium text-white bg-purple-600/20 border border-purple-500/50 hover:bg-purple-600/40 px-5 py-2 rounded-full transition-all duration-300 hover:shadow-[0_0_15px_rgba(168,85,247,0.4)]">
+        <Link
+          href="#contatos"
+          className="hidden md:inline-flex items-center rounded-full border border-purple-400/40 bg-purple-600/20 px-5 py-2 text-sm font-medium text-white transition-all duration-300 hover:border-purple-400/70 hover:bg-purple-600/35"
+        >
           Contato
         </Link>
-        
-        {/* Mobile menu button could be added here */}
+
+        <button
+          type="button"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-white transition-colors hover:bg-white/[0.08] md:hidden"
+          aria-label={menuOpen ? "Fechar menu de navegação" : "Abrir menu de navegação"}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
+          onClick={() => setMenuOpen((prev) => !prev)}
+        >
+          {menuOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
       </div>
+
+      {menuOpen && (
+        <nav
+          id="mobile-navigation"
+          aria-label="Navegação mobile"
+          className="border-t border-white/10 bg-[#030008]/95 backdrop-blur-xl px-6 py-4 md:hidden"
+        >
+          <ul className="mx-auto flex max-w-6xl flex-col gap-1">
+            {[...navLinks, { label: "Contato", href: "#contatos" }].map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="block rounded-xl px-3 py-3 text-sm font-medium text-gray-200 transition-colors hover:bg-white/5 hover:text-white"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </header>
   );
 };

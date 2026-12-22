@@ -1,121 +1,111 @@
 "use client";
 
-import { motion, type Variants } from "framer-motion";
-import { User, Target, Code, Coffee, Sparkles } from "lucide-react";
+import { siteProfile } from "@/data/portfolio";
+import { motion } from "framer-motion";
+import { Code2, Compass, Layers, MapPin, TrendingUp } from "lucide-react";
+
+const highlights = [
+  {
+    icon: Compass,
+    title: "Trajetória prática",
+    text: "Construo projetos pessoais e acadêmicos para consolidar fundamentos e resolver problemas reais com código.",
+    accent: "text-purple-400 bg-purple-500/10 border-purple-500/20",
+  },
+  {
+    icon: Layers,
+    title: "Front-end e Back-end",
+    text: "Tenho contato com criação de interfaces responsivas no Front-end e com estruturação de rotas, APIs e bancos de dados no Back-end.",
+    accent: "text-blue-400 bg-blue-500/10 border-blue-500/20",
+  },
+  {
+    icon: Code2,
+    title: "Foco em clareza",
+    text: "Procuro desenvolver aplicações organizadas, acessíveis e funcionais, cuidando da experiência de quem vai utilizar o sistema.",
+    accent: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
+  },
+  {
+    icon: TrendingUp,
+    title: "Evolução contínua",
+    text: "Busco oportunidades para atuar profissionalmente, aprender com novos desafios e seguir evoluindo como desenvolvedor web.",
+    accent: "text-amber-400 bg-amber-500/10 border-amber-500/20",
+  },
+];
 
 export default function Sobre() {
-  const container: Variants = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15
-      }
-    }
-  };
-
-  const item: Variants = {
-    hidden: { opacity: 0, y: 30 },
-    show: { 
-      opacity: 1, 
-      y: 0, 
-      transition: { 
-        duration: 0.8,
-        ease: [0.16, 1, 0.3, 1] as [number, number, number, number]
-      } 
-    }
-  };
-
-  const stats = [
-    { icon: User, label: "Perfil", text: "Desenvolvedor Full Stack apaixonado por arquitetura e inovação.", color: "text-purple-400", bg: "bg-purple-500/10" },
-    { icon: Target, label: "Objetivo", text: "Sistemas web eficientes, acessíveis e escaláveis.", color: "text-blue-400", bg: "bg-blue-500/10" },
-    { icon: Code, label: "Tecnologias", text: "Domínio em Next.js, React, Spring Boot e ecossistema Cloud.", color: "text-emerald-400", bg: "bg-emerald-500/10" },
-    { icon: Coffee, label: "Cultura", text: "Aprendizado contínuo focado em clean code e performance.", color: "text-orange-400", bg: "bg-orange-500/10" },
-  ];
-
   return (
-    <section id="sobre" className="py-32 relative overflow-hidden bg-[#030008]/50">
-      {/* Decorative background elements */}
-      <div className="absolute top-1/4 right-0 w-96 h-96 bg-purple-600/5 rounded-full blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-1/4 left-0 w-96 h-96 bg-blue-600/5 rounded-full blur-[100px] pointer-events-none" />
-
-      <div className="container mx-auto px-6 relative z-10">
+    <section
+      id="sobre"
+      aria-labelledby="sobre-title"
+      className="relative border-t border-white/5 py-24 md:py-28"
+    >
+      <div className="mx-auto max-w-6xl px-6">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] }}
-          className="text-center mb-24"
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.5 }}
+          className="mb-14 max-w-2xl space-y-3"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass border-white/5 text-xs font-medium text-purple-400 mb-6 uppercase tracking-widest">
-            <Sparkles size={12} />
-            Minha Jornada
-          </div>
-          <h2 className="text-5xl md:text-6xl font-bold text-white mb-6">
-            Evolução <span className="text-gradient">Constante</span>
+          <span className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-purple-400">
+            Sobre mim
+          </span>
+          <h2 id="sobre-title" className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Minha <span className="text-gradient">Jornada</span>
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-purple-500 to-transparent mx-auto rounded-full"></div>
+          <p className="text-base leading-relaxed text-gray-400">
+            Um pouco sobre como comecei na tecnologia, o que venho construindo na prática e os próximos passos que busco na área.
+          </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-20 items-start max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] }}
-            className="space-y-8"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.5 }}
+            className="min-w-0 space-y-6 lg:col-span-6"
           >
-            <div className="relative">
-              <div className="absolute -left-6 top-0 bottom-0 w-[2px] bg-gradient-to-b from-purple-500/50 to-transparent"></div>
-              <div className="space-y-6 text-gray-300 text-lg leading-relaxed font-light pl-6">
-                <p>
-                  Sou Desenvolvedor Full Stack com sólida experiência na construção de ecossistemas digitais modernos utilizando <span className="text-white font-medium">PHP, JavaScript, Next.js, React e Angular.</span>
-                </p>
-                <p>
-                  No backend, projeto arquiteturas robustas com <span className="text-white font-medium">Spring Boot e APIs REST</span>, priorizando sempre a integridade dos dados em PostgreSQL e MySQL, além de garantir alta performance e escalabilidade.
-                </p>
-                <p>
-                  Meu propósito é orquestrar soluções que transcendem o código—atuando desde a <span className="text-white font-medium">concepção da UX</span> até a implementação de infraestruturas seguras e eficientes, focadas no sucesso do usuário final.
-                </p>
-              </div>
+            <div className="border-l-2 border-purple-500/40 pl-6 space-y-5 text-base leading-relaxed text-gray-300 sm:text-lg">
+              <p>
+                Minha aproximação com a área de tecnologia começou pela curiosidade de entender como sites e sistemas funcionam por trás da tela, o que me levou à formação técnica e acadêmica em computação.
+              </p>
+              <p>
+                Ao longo dessa caminhada, desenvolvi interesse especial pelo desenvolvimento de aplicações web. Por meio de projetos pessoais e acadêmicos, venho praticando tanto o Front-end — estruturando interfaces e fluxos de navegação — quanto o Back-end, lidando com regras de negócio, APIs e bancos de dados.
+              </p>
+              <p>
+                Cada projeto construído tem sido uma oportunidade concreta de testar soluções, corrigir erros e melhorar minha base técnica. Tenho interesse em aprender novas tecnologias com consistência e busco oportunidades para crescer profissionalmente contribuindo em equipes e projetos reais.
+              </p>
             </div>
-            
-            <div className="pt-8">
-               <motion.div 
-                 whileHover={{ scale: 1.02 }}
-                 className="glass p-1 rounded-full w-fit group cursor-default shadow-lg"
-               >
-                 <div className="px-6 py-2 rounded-full bg-white/5 group-hover:bg-white/10 transition-colors flex items-center gap-3">
-                    <div className="w-2 h-2 rounded-full bg-purple-500 animate-pulse"></div>
-                    <span className="text-sm font-medium text-gray-300">Residindo em São Luís, Maranhão</span>
-                 </div>
-               </motion.div>
+
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm text-gray-300">
+              <MapPin size={15} className="text-purple-400" aria-hidden="true" />
+              <span>{siteProfile.location}</span>
             </div>
           </motion.div>
 
-          <motion.div
-            variants={container}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-            className="grid grid-cols-1 sm:grid-cols-2 gap-6"
-          >
-            {stats.map((stat, index) => (
-              <motion.div 
-                key={index} 
-                variants={item} 
-                className="glass p-8 group card-shine border-white/5 hover:border-purple-500/20 transition-all duration-500"
-              >
-                <div className={`w-14 h-14 rounded-2xl ${stat.bg} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500`}>
-                  <stat.icon className={`${stat.color}`} size={28} />
-                </div>
-                <h3 className="text-xl font-bold text-white mb-3 tracking-tight">{stat.label}</h3>
-                <p className="text-gray-400 text-sm leading-relaxed font-light group-hover:text-gray-300 transition-colors">
-                  {stat.text}
-                </p>
-              </motion.div>
-            ))}
-          </motion.div>
+          <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-6">
+            {highlights.map((item, index) => {
+              const Icon = item.icon;
+              return (
+                <motion.div
+                  key={item.title}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.45, delay: index * 0.06 }}
+                  className="surface-card rounded-2xl p-6 transition-colors duration-300 hover:border-white/15"
+                >
+                  <div
+                    className={`mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl border ${item.accent}`}
+                  >
+                    <Icon size={20} aria-hidden="true" />
+                  </div>
+                  <h3 className="mb-2 text-base font-semibold text-white">{item.title}</h3>
+                  <p className="text-sm leading-relaxed text-gray-400">{item.text}</p>
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

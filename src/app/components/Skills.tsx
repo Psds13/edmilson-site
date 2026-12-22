@@ -1,131 +1,129 @@
 "use client";
 
-import { motion, type Variants   } from "framer-motion";
-import { FaReact, FaJava, FaPhp, FaNodeJs, FaDocker, FaDatabase } from "react-icons/fa";
-import { SiNextdotjs, SiSpringboot, SiPostgresql, SiMysql, SiTypescript, SiTailwindcss, SiCloudflare } from "react-icons/si";
-import { Sparkles } from "lucide-react";
+import { skillCategories } from "@/data/portfolio";
+import { motion } from "framer-motion";
+import { Network } from "lucide-react";
+import type { IconType } from "react-icons";
+import {
+  FaCss3Alt,
+  FaDocker,
+  FaGitAlt,
+  FaGithub,
+  FaHtml5,
+  FaJava,
+  FaLinux,
+  FaNodeJs,
+  FaPhp,
+  FaReact,
+} from "react-icons/fa";
+import {
+  SiExpress,
+  SiJavascript,
+  SiMysql,
+  SiNextdotjs,
+  SiPostgresql,
+  SiSpringboot,
+  SiTailwindcss,
+  SiTypescript,
+} from "react-icons/si";
 
-const skillsData = [
-  {
-    category: "Frontend",
-    items: [
-      { name: "React", icon: FaReact, color: "text-blue-400", shadow: "shadow-blue-500/10" },
-      { name: "Next.js", icon: SiNextdotjs, color: "text-white", shadow: "shadow-white/10" },
-      { name: "TypeScript", icon: SiTypescript, color: "text-blue-500", shadow: "shadow-blue-600/10" },
-      { name: "Tailwind", icon: SiTailwindcss, color: "text-cyan-400", shadow: "shadow-cyan-400/10" }
-    ]
-  },
-  {
-    category: "Backend",
-    items: [
-      { name: "Spring Boot", icon: SiSpringboot, color: "text-green-500", shadow: "shadow-green-500/10" },
-      { name: "PHP", icon: FaPhp, color: "text-indigo-400", shadow: "shadow-indigo-400/10" },
-      { name: "Java", icon: FaJava, color: "text-orange-500", shadow: "shadow-orange-500/10" },
-      { name: "Node.js", icon: FaNodeJs, color: "text-green-400", shadow: "shadow-green-400/10" }
-    ]
-  },
-  {
-    category: "Database",
-    items: [
-      { name: "PostgreSQL", icon: SiPostgresql, color: "text-blue-300", shadow: "shadow-blue-300/10" },
-      { name: "MySQL", icon: SiMysql, color: "text-blue-500", shadow: "shadow-blue-500/10" },
-      { name: "Redis", icon: FaDatabase, color: "text-red-500", shadow: "shadow-red-500/10" },
-      { name: "Cloud", icon: SiCloudflare, color: "text-orange-400", shadow: "shadow-orange-400/10" }
-    ]
-  },
-  {
-    category: "DevOps",
-    items: [
-      { name: "Docker", icon: FaDocker, color: "text-blue-400", shadow: "shadow-blue-400/10" },
-      { name: "APIs REST", icon: FaNodeJs, color: "text-emerald-400", shadow: "shadow-emerald-400/10" },
-      { name: "Git", icon: FaDatabase, color: "text-orange-600", shadow: "shadow-orange-600/10" },
-      { name: "Linux", icon: FaDocker, color: "text-gray-400", shadow: "shadow-gray-400/10" }
-    ]
-  }
-];
+const techIcons: Record<string, { icon: IconType; color: string }> = {
+  HTML: { icon: FaHtml5, color: "text-orange-400" },
+  CSS: { icon: FaCss3Alt, color: "text-blue-400" },
+  JavaScript: { icon: SiJavascript, color: "text-yellow-400" },
+  TypeScript: { icon: SiTypescript, color: "text-blue-400" },
+  React: { icon: FaReact, color: "text-cyan-400" },
+  "Next.js": { icon: SiNextdotjs, color: "text-white" },
+  "Tailwind CSS": { icon: SiTailwindcss, color: "text-sky-400" },
+  "Node.js": { icon: FaNodeJs, color: "text-emerald-400" },
+  "Express.js": { icon: SiExpress, color: "text-gray-200" },
+  Java: { icon: FaJava, color: "text-orange-400" },
+  "Spring Boot": { icon: SiSpringboot, color: "text-green-400" },
+  PHP: { icon: FaPhp, color: "text-indigo-400" },
+  PostgreSQL: { icon: SiPostgresql, color: "text-blue-300" },
+  MySQL: { icon: SiMysql, color: "text-sky-400" },
+  Git: { icon: FaGitAlt, color: "text-orange-500" },
+  GitHub: { icon: FaGithub, color: "text-gray-100" },
+  "APIs REST": { icon: Network, color: "text-emerald-400" },
+  Docker: { icon: FaDocker, color: "text-blue-400" },
+  Linux: { icon: FaLinux, color: "text-amber-200" },
+};
+
+const levelBadgeClass: Record<string, string> = {
+  "Prática em projetos": "border-purple-400/25 bg-purple-500/10 text-purple-200",
+  "Uso em projetos": "border-blue-400/25 bg-blue-500/10 text-blue-200",
+  Familiaridade: "border-white/10 bg-white/[0.04] text-gray-300",
+};
 
 export default function Skills() {
-  const container: Variants = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: { staggerChildren: 0.05 }
-    }
-  };
-
-  const itemAnim: Variants = {
-    hidden: { opacity: 0, scale: 0.9, y: 10 },
-    show: { 
-      opacity: 1, 
-      scale: 1, 
-      y: 0,
-      transition: { 
-        duration: 0.5,
-        ease: [0.16, 1, 0.3, 1] as [number, number, number, number]
-      } 
-    }
-  };
-
   return (
-    <section id="habilidades" className="py-32 relative overflow-hidden">
-      <div className="container mx-auto px-6 relative z-10">
+    <section
+      id="habilidades"
+      aria-labelledby="skills-title"
+      className="relative border-t border-white/5 py-24 md:py-28"
+    >
+      <div className="mx-auto max-w-6xl px-6">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="text-center mb-24"
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.5 }}
+          className="mb-14 flex flex-col gap-4 md:flex-row md:items-end md:justify-between"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass border-white/5 text-xs font-medium text-blue-400 mb-6 uppercase tracking-widest">
-            <Sparkles size={12} />
-            Stack Tecnológica
+          <div className="max-w-2xl space-y-3">
+            <span className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-blue-400">
+              Conhecimentos
+            </span>
+            <h2 id="skills-title" className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              Conhecimentos e <span className="text-gradient">Tecnologias</span>
+            </h2>
+            <p className="text-base leading-relaxed text-gray-400">
+              Tecnologias utilizadas em meus projetos, estudos e atividades práticas. O nível de contato varia entre aplicação direta em projetos e familiaridade adquirida ao longo da formação.
+            </p>
           </div>
-          <h2 className="text-5xl md:text-6xl font-bold text-white mb-6">
-            Poder de <span className="text-gradient">Execução</span>
-          </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-transparent via-blue-500 to-transparent mx-auto rounded-full"></div>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
-          {skillsData.map((skillGroup, index) => (
+        <div className="grid gap-6 md:grid-cols-2">
+          {skillCategories.map((group, groupIndex) => (
             <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 30 }}
+              key={group.id}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="glass p-8 rounded-3xl border-white/5 hover:border-white/10 transition-all duration-500 group flex flex-col h-full bg-[#030008]/40"
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.45, delay: groupIndex * 0.06 }}
+              className="surface-card rounded-2xl p-6 sm:p-7"
             >
-              <h3 className="text-sm font-bold text-gray-400 uppercase tracking-[0.2em] mb-10 text-center flex items-center justify-center gap-3">
-                <span className="w-8 h-[1px] bg-white/5 group-hover:w-12 group-hover:bg-blue-500/30 transition-all duration-500"></span>
-                {skillGroup.category}
-                <span className="w-8 h-[1px] bg-white/5 group-hover:w-12 group-hover:bg-blue-500/30 transition-all duration-500"></span>
-              </h3>
-              
-              <motion.div 
-                variants={container}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true }}
-                className="grid grid-cols-2 gap-4 flex-grow"
-              >
-                {skillGroup.items.map((skill, i) => {
-                  const Icon = skill.icon;
+              <div className="mb-5 border-b border-white/10 pb-4">
+                <h3 className="text-lg font-semibold text-white">{group.title}</h3>
+                <p className="mt-1 text-sm text-gray-400">{group.subtitle}</p>
+              </div>
+
+              <ul className="space-y-2.5">
+                {group.items.map((skill) => {
+                  const iconInfo = techIcons[skill.name];
+                  const Icon = iconInfo?.icon ?? Network;
+                  const iconColor = iconInfo?.color ?? "text-gray-300";
+
                   return (
-                    <motion.div 
-                      key={i} 
-                      variants={itemAnim}
-                      className={`flex flex-col items-center justify-center gap-3 p-5 rounded-2xl bg-white/2 border border-white/5 hover:border-white/20 transition-all duration-500 group/item cursor-default hover:bg-white/5 ${skill.shadow} hover:shadow-xl`}
+                    <li
+                      key={skill.name}
+                      className="flex items-center justify-between gap-3 rounded-xl border border-white/5 bg-white/[0.02] px-4 py-3 transition-colors hover:border-white/15 hover:bg-white/[0.04]"
                     >
-                      <div className="relative">
-                        <div className={`absolute inset-0 blur-lg opacity-0 group-hover/item:opacity-40 transition-opacity duration-500 ${skill.color} bg-current`}></div>
-                        <Icon className={`text-3xl ${skill.color} relative z-10 group-hover/item:scale-110 group-hover/item:-translate-y-1 transition-all duration-500`} />
+                      <div className="flex items-center gap-3">
+                        <Icon className={`text-lg shrink-0 ${iconColor}`} aria-hidden="true" />
+                        <span className="text-sm font-medium text-gray-100">{skill.name}</span>
                       </div>
-                      <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest group-hover/item:text-white transition-colors">{skill.name}</span>
-                    </motion.div>
+                      <span
+                        className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
+                          levelBadgeClass[skill.level] ?? levelBadgeClass.Familiaridade
+                        }`}
+                      >
+                        {skill.level}
+                      </span>
+                    </li>
                   );
                 })}
-              </motion.div>
+              </ul>
             </motion.div>
           ))}
         </div>

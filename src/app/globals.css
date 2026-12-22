@@ -1,12 +1,13 @@
 @import "tailwindcss";
 
 @theme {
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --color-purple-950: #0a0118;
   --color-purple-900: #0f172a;
   --color-space-black: #030008;
   --color-accent-purple: #a855f7;
   --color-accent-blue: #3b82f6;
-  --animation-float: float 6s ease-in-out infinite;
 }
 
 :root {
@@ -19,92 +20,72 @@
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  background-image: 
-    radial-gradient(circle at 0% 0%, rgba(168, 85, 247, 0.15) 0%, transparent 25%),
-    radial-gradient(circle at 100% 100%, rgba(59, 130, 246, 0.15) 0%, transparent 25%),
-    radial-gradient(circle at 50% 50%, #0a0118 0%, #030008 100%);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(168, 85, 247, 0.08) 0%, transparent 32%),
+    radial-gradient(circle at 88% 92%, rgba(59, 130, 246, 0.07) 0%, transparent 32%),
+    linear-gradient(180deg, #060111 0%, #030008 45%, #030008 100%);
   background-attachment: fixed;
   min-height: 100vh;
+  overflow-x: clip;
 }
 
 p {
-  text-align: justify;
+  text-align: left;
 }
 
-/* Glassmorphism Evolution */
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+:focus-visible {
+  outline: 2px solid #c084fc;
+  outline-offset: 3px;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.surface-card {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
 .glass {
   background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(12px) saturate(180%);
-  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-}
-
-.glass-dark {
-  background: rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .text-gradient {
-  background: linear-gradient(135deg, #f8fafc 0%, #a855f7 50%, #3b82f6 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-size: 200% auto;
-}
-
-.text-gradient-purple {
-  background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
+  background: linear-gradient(135deg, #f8fafc 10%, #c084fc 58%, #60a5fa 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.btn-premium {
-  @apply relative overflow-hidden transition-all duration-500 border border-white/10 hover:border-purple-500/50 bg-white/5 hover:bg-white/10 px-8 py-3 rounded-full flex items-center gap-2;
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2.5 rounded-full bg-purple-600/25 border border-purple-400/40 px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-purple-600/40 hover:border-purple-400/70;
 }
 
-.btn-premium::before {
-  content: '';
-  @apply absolute inset-0 bg-gradient-to-r from-purple-600/20 to-blue-600/20 opacity-0 transition-opacity duration-500;
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2.5 rounded-full bg-white/[0.03] border border-white/10 px-6 py-3 text-sm font-medium text-gray-200 transition-all duration-300 hover:bg-white/[0.08] hover:border-white/25 hover:text-white;
 }
 
-.btn-premium:hover::before {
-  @apply opacity-100;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-20px) rotate(1deg); }
-}
-
-.animate-float {
-  animation: var(--animation-float);
-}
-
-.card-shine {
-  position: relative;
-  overflow: hidden;
-}
-
-.card-shine::after {
-  content: "";
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: radial-gradient(circle at center, rgba(255,255,255,0.1) 0%, transparent 70%);
-  opacity: 0;
-  transition: opacity 0.5s;
-  pointer-events: none;
-}
-
-.card-shine:hover::after {
-  opacity: 1;
-}
-
-/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
