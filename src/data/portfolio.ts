@@ -133,7 +133,7 @@ export const projectsData: ProjectItem[] = [
     image: "/projects/borasio-ui.png",
     techs: ["Next.js", "TypeScript", "Tailwind CSS", "Java", "Spring Boot", "PostgreSQL", "Docker"],
     liveUrl: "https://borasio.vercel.app/",
-    githubUrl: "https://github.com/Psds13/pi-borasio",
+    githubUrl: "https://github.com/nortechInovacao/borasio",
   },
   {
     id: 2,
@@ -167,6 +167,7 @@ export const projectsData: ProjectItem[] = [
     image: "/projects/nortech-ui.png",
     techs: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     liveUrl: "https://nortechsites.vercel.app/",
+    githubUrl: "https://github.com/nortechInovacao/nortech_sites",
   },
   {
     id: 4,
@@ -200,6 +201,7 @@ export const projectsData: ProjectItem[] = [
     image: "/projects/fluxo-saude-ui.png",
     techs: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     liveUrl: "https://fluxo-saude-pi.vercel.app/",
+    githubUrl: "https://github.com/nortechInovacao/fluxo-saude",
   },
   {
     id: 6,
@@ -216,6 +218,7 @@ export const projectsData: ProjectItem[] = [
     image: "/projects/ensine-slz-ui.png",
     techs: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     liveUrl: "https://ensine-slz.vercel.app/",
+    githubUrl: "https://github.com/nortechInovacao/ensine-slz",
   },
   {
     id: 7,
@@ -249,6 +252,7 @@ export const projectsData: ProjectItem[] = [
     image: "/projects/seu_guia.png",
     techs: ["React", "TypeScript", "Tailwind CSS", "Lovable"],
     liveUrl: "https://maranhao-magic-route.lovable.app/",
+    githubUrl: "https://github.com/Psds13/maranh-o-o-guia-essencial",
   },
 ];
 
@@ -259,7 +263,7 @@ export const educationTimeline: EducationItem[] = [
     institution: "SENAC MA",
     period: "Jan 2025 – Fev 2026",
     category: "Formação técnica",
-    status: "Em andamento",
+    status: "Concluído",
   },
   {
     id: "estacio-esp",

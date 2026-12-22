@@ -22,6 +22,13 @@ export const metadata: Metadata = {
     default: `${siteProfile.name} | ${siteProfile.role}`,
     template: `%s | ${siteProfile.name}`,
   },
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon-192x192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   description:
     "Portfólio de Edmilson Oliveira, Desenvolvedor Web em São Luís, Maranhão. Conheça seus projetos web, conhecimentos técnicos, formação e canais de contato.",
   keywords: [
